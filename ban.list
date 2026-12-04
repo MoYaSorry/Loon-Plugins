@@ -1,0 +1,59 @@
+# Loon 分流规则 · 广告/追踪拦截
+# 来源：https://raw.githubusercontent.com/afdriu/rule/refs/heads/main/ban.list
+# 原文件为 Quantumult X 格式（host-suffix / host-keyword），已转为 Loon 格式（DOMAIN-SUFFIX / DOMAIN-KEYWORD）
+# 策略：全部 REJECT，在 Loon 远程规则订阅里指定 policy=REJECT
+# 注意：umeng.co / umengcloud.com 含推送/APM，拦了可能影响 App 消息推送
+
+DOMAIN-KEYWORD, adservice
+DOMAIN-KEYWORD, adsdk
+DOMAIN-KEYWORD, adtrack
+
+DOMAIN-SUFFIX, redfruitdrama.com
+DOMAIN-SUFFIX, log.snssdk.com
+DOMAIN-SUFFIX, mon.snssdk.com
+DOMAIN-SUFFIX, i.snssdk.com
+DOMAIN-SUFFIX, vas-lf-x.snssdk.com
+DOMAIN-SUFFIX, track.toutiaoapi.com
+DOMAIN-SUFFIX, ad.toutiao.com
+DOMAIN-SUFFIX, ad.bytedance.com
+DOMAIN-SUFFIX, pglstatp-toutiao.com
+DOMAIN-SUFFIX, pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX, sdkconfig.qq.com
+DOMAIN-SUFFIX, ad.qq.com
+DOMAIN-SUFFIX, tracking.qq.com
+DOMAIN-SUFFIX, bugly.qq.com
+DOMAIN-SUFFIX, adstats.tencentmusic.com
+DOMAIN-SUFFIX, umeng.com
+DOMAIN-SUFFIX, umtrack.com
+DOMAIN-SUFFIX, adx.baidu.com
+DOMAIN-SUFFIX, mobads.baidu.com
+DOMAIN-SUFFIX, wn.pos.baidu.com
+DOMAIN-SUFFIX, gdfp.kuaishou.com
+DOMAIN-SUFFIX, log-sdk.gifshow.com
+DOMAIN-SUFFIX, ad.partner.gifshow.com
+DOMAIN-SUFFIX, api.e.kuaishou.com
+DOMAIN-SUFFIX, fqnovelpic.com
+DOMAIN-SUFFIX, app-measurement.com
+DOMAIN-SUFFIX, doubleclick.net
+DOMAIN-SUFFIX, googlesyndication.com
+DOMAIN-SUFFIX, ad.qznovelvod.com
+DOMAIN-SUFFIX, ad-sign.byteimg.com
+DOMAIN-SUFFIX, daikuan.360.cn
+DOMAIN-SUFFIX, jinrong.360.cn
+DOMAIN-SUFFIX, xjietiao.com
+DOMAIN-SUFFIX, v.smtcdns.com
+DOMAIN-SUFFIX, oceanengine.com
+DOMAIN-SUFFIX, ad.oceanengine.com
+DOMAIN-SUFFIX, pangolin-sdk-toutiao-b.com
+DOMAIN-SUFFIX, e.qq.com
+DOMAIN-SUFFIX, gdt.qq.com
+DOMAIN-SUFFIX, adsmind.gdtimg.com
+DOMAIN-SUFFIX, tanx.com
+DOMAIN-SUFFIX, alimama.com
+DOMAIN-SUFFIX, mmstat.com
+DOMAIN-SUFFIX, cpro.baidu.com
+DOMAIN-SUFFIX, pos.baidu.com
+DOMAIN-SUFFIX, ad.kuaishou.com
+DOMAIN-SUFFIX, adweb.kuaishou.com
+DOMAIN-SUFFIX, umeng.co
+DOMAIN-SUFFIX, umengcloud.com
