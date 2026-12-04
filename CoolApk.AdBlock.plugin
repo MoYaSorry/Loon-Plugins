@@ -1,0 +1,27 @@
+#!name=酷安去广告
+#!desc=清理酷安搜索热词、首页与信息流赞助卡片及评论区推广，需 MitM。由 Stash .stoverride v2.1.0 转换，全开版：三个开关默认全开，不可单独开关。
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CoolApk.png
+#!openUrl=https://apps.apple.com/app/id1422581869
+#!date=2026-12-04
+#!tag=去广告
+
+[Rewrite]
+# 搜索热词 mock：原 Stash http.mock，返回 {"data":[]}
+^https://api\.coolapk\.com/v6/search\?.*type=hot[Ss]earch mock-response-body data-type=json data={"data":[]} status-code=200
+
+# 帖子详情与评论广告：原 clean_comments
+^https://api\.coolapk\.com/v6/feed/detail\? response-body-json-jq 'def valid_reply: select(type == "object" and has("id") and .id != null); if (type == "object" and (.data? | type) == "object") then .data |= ((if (.hotReplyRows? | type) == "array" then .hotReplyRows |= map(valid_reply) else . end) | (if (.topReplyRows? | type) == "array" then .topReplyRows |= map(valid_reply) else . end) | .detailSponsorCard = [] | .include_goods = [] | .include_goods_ids = []) else . end'
+^https://api\.coolapk\.com/v6/feed/replyList response-body-json-jq 'if (type == "object" and (.data? | type) == "array") then .data |= map(select(type == "object" and has("id") and .id != null)) else . end'
+
+# 首页与信息流推广：原 clean_home_feed
+^https://api\.coolapk\.com/v6/main/dataList response-body-json-jq 'if (type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (.entityTemplate? != "sponsorCard" and .title? != "精选配件"))) else . end'
+^https://api\.coolapk\.com/v6/page/dataList response-body-json-jq 'if (type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (.entityTemplate? != "sponsorCard" and .entityTemplate? != "imageScaleCard" and .title? != "酷安热搜"))) else . end'
+^https://api\.coolapk\.com/v6/main/indexV8 response-body-json-jq '[8639,29349,33006,32557] as $drop_ids | if (type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (((.entityId? // -1) as $id | ($drop_ids | index($id)) == null) and .entityTemplate? != "sponsorCard" and (((.title? // "") | tostring | test("值得买|红包")) | not)))) else . end'
+
+# 启动配置与推广标签页：原 clean_init_tabs
+^https://api\.coolapk\.com/v6/main/init response-body-json-jq '[944,945,6390] as $drop_ids | if (type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or ((.entityId? // -1) as $id | ($drop_ids | index($id)) == null)) | if (type == "object" and .entityId? == 20131 and (.entities? | type) == "array") then .entities |= map(select(type != "object" or .title? != "酷品")) else . end) else . end'
+
+[MITM]
+hostname = api.coolapk.com
