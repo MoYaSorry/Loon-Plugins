@@ -1,0 +1,9 @@
+# Loon 分流规则 · AppleExtra · 定位服务
+# 来源：https://raw.githubusercontent.com/enriquephl/QuantumultX_config/main/snippets/AppleExtra.snippet
+# 原文件为 Quantumult X 格式（host / host-suffix, LocationServices），已转为 Loon 格式（DOMAIN / DOMAIN-SUFFIX）
+# 原策略组：LocationServices（direct, proxy, EU, HK, JP, SG, TW, US），请在 Loon 里建同名策略组并在远程规则订阅里把 policy 设为该组；没有该组时可用 PROXY 代替
+
+DOMAIN, gsp9-ssl.apple.com
+DOMAIN, gsp10-ssl.apple.com
+DOMAIN-SUFFIX, ls.apple.com
+DOMAIN-SUFFIX, gs-loc.apple.com

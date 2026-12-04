@@ -1,0 +1,10 @@
+# Loon 分流规则 · Apple Intelligence 解锁
+# 来源：https://raw.githubusercontent.com/enriquephl/QuantumultX_config/main/filters/AppleIntelligence.conf
+# 原文件为 Quantumult X 格式（host），已转为 Loon 格式（DOMAIN）
+# 原策略：force-policy=TW_ISP，即用台湾家宽节点解锁，请在 Loon 远程规则订阅里把 policy 设为你的台湾节点策略组；没有该组时可用 PROXY 代替
+
+DOMAIN, apple-relay.apple.com
+DOMAIN, apple-relay.cloudflare.com
+DOMAIN, apple-relay.fastly-edge.com
+DOMAIN, cp4.cloudflare.com
+DOMAIN, cp10.cloudflare.com

@@ -1,0 +1,29 @@
+# Loon 分流规则 · Apple 国内无 CDN 域名
+# 来源：https://raw.githubusercontent.com/enriquephl/QuantumultX_config/main/filters/AppleNoChinaCDN.list
+# 原文件为 Quantumult X 格式（HOST / HOST-SUFFIX / USER-AGENT），已转为 Loon 格式（DOMAIN / DOMAIN-SUFFIX / USER-AGENT）
+# 原策略：force-policy=proxy，在 Loon 远程规则订阅里指定 policy=PROXY
+
+DOMAIN, hls.itunes.apple.com
+DOMAIN, hls-amt.itunes.apple.com
+DOMAIN, audio-ssl.itunes.apple.com
+DOMAIN, cdn.apple-cloudkit.com
+DOMAIN, devimages-cdn.apple.com
+DOMAIN, devstreaming-cdn.apple.com
+DOMAIN, js-cdn.music.apple.com
+DOMAIN, docs-assets.developer.apple.com
+DOMAIN, np-edge.itunes.apple.com
+DOMAIN, play-edge.itunes.apple.com
+DOMAIN-SUFFIX, tv.apple.com
+DOMAIN, tv.applemusic.com
+USER-AGENT, AppleTV*
+USER-AGENT, com.apple.tv*
+DOMAIN, uts-api.itunes.apple.com
+DOMAIN-SUFFIX, ocsp.apple.com
+USER-AGENT, com.apple.trustd*
+DOMAIN, developer.apple.com
+DOMAIN-SUFFIX, digicert.com
+DOMAIN, testflight.apple.com
+DOMAIN, sandbox.itunes.apple.com
+DOMAIN-SUFFIX, blobstore.apple.com
+DOMAIN, cvws.icloud-content.com
+DOMAIN, hls-svod.itunes.apple.com

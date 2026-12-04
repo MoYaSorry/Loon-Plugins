@@ -1,0 +1,9 @@
+# Loon 分流规则 · AppleExtra · iCloud
+# 来源：https://raw.githubusercontent.com/enriquephl/QuantumultX_config/main/snippets/AppleExtra.snippet
+# 原文件为 Quantumult X 格式（host, iCloud），已转为 Loon 格式（DOMAIN）
+# 原策略组：iCloud（direct, HK, JP, SG, TW, US），请在 Loon 里建同名策略组并在远程规则订阅里把 policy 设为该组；没有该组时可用 PROXY 代替
+
+DOMAIN, init.ess.apple.com
+DOMAIN, iphone-ld.apple.com
+DOMAIN, pancake.apple.com
+DOMAIN, gateway.icloud.com

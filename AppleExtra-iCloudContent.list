@@ -1,0 +1,7 @@
+# Loon 分流规则 · AppleExtra · iCloud 内容
+# 来源：https://raw.githubusercontent.com/enriquephl/QuantumultX_config/main/snippets/AppleExtra.snippet
+# 原文件为 Quantumult X 格式（host-suffix / ip-asn, iCloudContent），已转为 Loon 格式（DOMAIN-SUFFIX / IP-ASN）
+# 原策略组：iCloudContent，请在 Loon 里建同名策略组并在远程规则订阅里把 policy 设为该组；没有该组时可用 PROXY 代替
+
+DOMAIN-SUFFIX, icloud-content.com
+IP-ASN, 714
